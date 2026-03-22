@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 import com.CodeWithProjects.employee.entity.Employee;
 import com.CodeWithProjects.employee.repository.EmployeeRepository;
 
+import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 
 @Service
@@ -22,4 +23,16 @@ public class EmployeeService {
     public List<Employee> getAllEmployees(){
         return employeeRepository.findAll();
     }
+
+    public void deleteEmployee(Long id){
+        if(!employeeRepository.existsById(id)){
+            throw new EntityNotFoundException("Employee not found with id: " + id);
+        }
+         employeeRepository.deleteById(id);
+    }
+
+    public Employee getEmployeeById(Long id){
+        return employeeRepository.findById(id).orElse(null);
+    }
+   
 }
